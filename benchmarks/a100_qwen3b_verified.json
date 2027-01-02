@@ -1,0 +1,199 @@
+{
+  "compression": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "layers": {
+      "lm_head.weight": {
+        "raw_mb": 593.5,
+        "bitwise_exact": true,
+        "bits_per_param": 11.217,
+        "savings_pct": 29.9,
+        "u32_gpu_ms": 12.33,
+        "u32_eff_gb_s": 50.5
+      },
+      "model.layers.0.self_attn.q_proj.weight": {
+        "raw_mb": 8.0,
+        "bitwise_exact": true,
+        "bits_per_param": 11.238,
+        "savings_pct": 29.76,
+        "u32_gpu_ms": 0.16,
+        "u32_eff_gb_s": 53.7
+      },
+      "model.layers.0.mlp.gate_proj.weight": {
+        "raw_mb": 43.0,
+        "bitwise_exact": true,
+        "bits_per_param": 11.394,
+        "savings_pct": 28.78,
+        "u32_gpu_ms": 0.97,
+        "u32_eff_gb_s": 46.7
+      },
+      "model.layers.17.mlp.down_proj.weight": {
+        "raw_mb": 43.0,
+        "bitwise_exact": true,
+        "bits_per_param": 11.232,
+        "savings_pct": 29.8,
+        "u32_gpu_ms": 0.95,
+        "u32_eff_gb_s": 47.4
+      },
+      "model.layers.35.self_attn.o_proj.weight": {
+        "raw_mb": 8.0,
+        "bitwise_exact": true,
+        "bits_per_param": 11.313,
+        "savings_pct": 29.29,
+        "u32_gpu_ms": 0.19,
+        "u32_eff_gb_s": 44.6
+      },
+      "model.layers.35.mlp.down_proj.weight": {
+        "raw_mb": 43.0,
+        "bitwise_exact": true,
+        "bits_per_param": 11.229,
+        "savings_pct": 29.82,
+        "u32_gpu_ms": 0.96,
+        "u32_eff_gb_s": 46.8
+      }
+    },
+    "total_savings_pct": 29.81
+  },
+  "grpo_head": [
+    {
+      "N_tokens": 1024,
+      "V": 151936,
+      "D": 2048,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "trl_naive_ms": 125.6,
+      "trl_naive_peak_vram_gb": 4.79,
+      "liger_ms": 146.5,
+      "liger_peak_vram_gb": 5.38,
+      "trinello_ms": 28.3,
+      "trinello_peak_vram_gb": 7.41,
+      "loss_abs_err": 0.0,
+      "grad_cos_h": 1.0,
+      "grad_cos_w": 1.0,
+      "vram_cut_vs_trl_pct": -54.7
+    },
+    {
+      "N_tokens": 4096,
+      "V": 151936,
+      "D": 2048,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "trl_naive_ms": 64.8,
+      "trl_naive_peak_vram_gb": 11.78,
+      "liger_ms": 515.0,
+      "liger_peak_vram_gb": 5.44,
+      "trinello_ms": 70.0,
+      "trinello_peak_vram_gb": 7.47,
+      "loss_abs_err": 0.0,
+      "grad_cos_h": 1.0,
+      "grad_cos_w": 0.999996,
+      "vram_cut_vs_trl_pct": 36.6
+    },
+    {
+      "N_tokens": 8192,
+      "V": 151936,
+      "D": 2048,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "trl_naive_ms": 129.6,
+      "trl_naive_peak_vram_gb": 21.1,
+      "liger_ms": 1011.3,
+      "liger_peak_vram_gb": 5.52,
+      "trinello_ms": 127.3,
+      "trinello_peak_vram_gb": 7.54,
+      "loss_abs_err": 0.0,
+      "grad_cos_h": 1.0,
+      "grad_cos_w": 0.999997,
+      "vram_cut_vs_trl_pct": 64.3
+    },
+    {
+      "N_tokens": 16384,
+      "V": 151936,
+      "D": 2048,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "trl_naive_ms": 264.5,
+      "trl_naive_peak_vram_gb": 39.74,
+      "liger_ms": 1997.3,
+      "liger_peak_vram_gb": 5.68,
+      "trinello_ms": 240.3,
+      "trinello_peak_vram_gb": 7.7,
+      "loss_abs_err": 0.0,
+      "grad_cos_h": 0.999999,
+      "grad_cos_w": 0.999996,
+      "vram_cut_vs_trl_pct": 80.6
+    }
+  ],
+  "e2e_36layer_qwen3b": [
+    {
+      "mode": "hf_pytorch",
+      "B": 8,
+      "L": 512,
+      "tokens": 4096,
+      "patch_info": {},
+      "loss": 0.0,
+      "step_ms": 667.3,
+      "peak_vram_gb": 16.66,
+      "status": "OK"
+    },
+    {
+      "mode": "hf_pytorch",
+      "B": 16,
+      "L": 512,
+      "tokens": 8192,
+      "patch_info": {},
+      "loss": 0.0,
+      "step_ms": 1126.9,
+      "peak_vram_gb": 26.57,
+      "status": "OK"
+    },
+    {
+      "mode": "trinello",
+      "B": 8,
+      "L": 512,
+      "tokens": 4096,
+      "patch_info": {
+        "rmsnorm": 73,
+        "swiglu": 36,
+        "rope_modules": 1
+      },
+      "loss": 0.0,
+      "step_ms": 1074.5,
+      "peak_vram_gb": 13.0,
+      "status": "OK"
+    },
+    {
+      "mode": "trinello",
+      "B": 16,
+      "L": 512,
+      "tokens": 8192,
+      "patch_info": {
+        "rmsnorm": 73,
+        "swiglu": 36,
+        "rope_modules": 1
+      },
+      "loss": -0.0,
+      "step_ms": 1240.5,
+      "peak_vram_gb": 13.42,
+      "status": "OK"
+    },
+    {
+      "mode": "liger",
+      "B": 8,
+      "L": 512,
+      "tokens": 4096,
+      "patch_info": {},
+      "loss": -0.0,
+      "step_ms": 1385.1,
+      "peak_vram_gb": 13.17,
+      "status": "OK"
+    },
+    {
+      "mode": "liger",
+      "B": 16,
+      "L": 512,
+      "tokens": 8192,
+      "patch_info": {},
+      "loss": 0.0,
+      "step_ms": 1932.0,
+      "peak_vram_gb": 13.35,
+      "status": "OK"
+    }
+  ]
+}
